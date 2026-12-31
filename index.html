@@ -173,6 +173,121 @@ html{font-size:16px}
   main{padding:8px 10px 10px; gap:8px}
   .contact{padding:12px 16px 10px; gap:8px}
 }
+
+/* ===== 視窗加高（寬度不變）：倒數日、月曆、學生加分、課堂計時 ===== */
+#mCd .panel,#mCal .panel,#mSt .panel{width:min(900px,96vw);height:92vh;max-height:92vh;overflow:auto;padding:24px 28px}
+#mCd .panel-head h2,#mCal .panel-head h2,#mSt .panel-head h2{font-size:34px;letter-spacing:3px}
+#mCd .btn,#mCal .btn,#mSt .btn{font-size:20px;padding:9px 18px}
+#mCd .btn.sm,#mCal .btn.sm,#mSt .btn.sm{font-size:18px;padding:7px 14px}
+#mCd .inp,#mCal .inp,#mSt .inp,#mCal .evsel{font-size:20px;padding:9px 12px}
+#mCd .sep,#mCal .sep,#mSt .sep{margin:18px 0}
+#mCd .item .t,#mCal .item .t,#mSt .item .t{font-size:22px}
+#mCd .item .s,#mCal .item .s,#mSt .item .s{font-size:17px}
+#mCd .badge,#mCal .badge{font-size:20px}
+/* 月曆：格子加高，可直排放入三個標籤 */
+#mCal .big-cal{gap:6px}
+#mCal .wk{font-size:17px;line-height:28px}
+#mCal .big-cal .cell{min-height:118px;height:auto;overflow:hidden;gap:3px;padding:5px 6px;border-radius:12px}
+#mCal .big-cal .cell .dn{font-size:19px;line-height:1.2}
+#mCal .big-cal .lb{display:block;flex:0 0 auto;font-size:13px;line-height:1.3;padding:2px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 學生加分：字體與班級卡放大 */
+#mSt .cgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+#mSt .cbtn b{font-size:24px}
+#mSt .cbtn span{font-size:16px}
+#mSt .srow{grid-template-columns:44px 1fr 80px auto;padding:10px 12px;font-size:20px}
+#mSt .srow .sn{font-size:22px}
+#mSt .srow .sc{font-size:28px}
+#mSt #clsTitle{font-size:22px !important;width:280px !important}
+/* 課堂計時：高度加大，寬度維持 250px */
+#ct .ct-body{min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 14px}
+#ct .ct-big{font-size:64px;margin:6px 0 10px}
+#ct .ct-bar{padding:12px 12px 12px 14px}
+#ct .ct-bar .ttl{font-size:16px}
+#ct .ct-bar button{width:30px;height:30px;font-size:18px}
+#ct .ct-ctrl{gap:8px}
+#ct .ct-ctrl .inp{width:84px;font-size:20px;padding:8px}
+#ct .ct-ctrl .btn{font-size:18px;padding:8px 14px}
+#ct .ct-presets{gap:6px;margin-top:10px}
+#ct .ct-presets .btn{font-size:16px;padding:7px 10px}
+
+/* ===== 第二次調整：計時按鈕同列；月曆視窗加高顯示全部日期 ===== */
+#ct{width:300px}
+#ct .ct-ctrl{flex-wrap:nowrap;white-space:nowrap}
+#ct .ct-ctrl .inp{width:70px}
+#mCal{align-items:flex-start;padding-top:2vh}
+#mCal .panel{width:min(900px,96vw);height:auto;max-height:98vh;overflow:auto;padding:16px 22px}
+#mCal .big-cal{grid-auto-rows:minmax(100px,auto)}
+#mCal .big-cal .cell{min-height:100px;overflow:visible}
+#mCal .big-cal{grid-auto-rows:minmax(100px,auto)}
+
+/* ===== 月曆視窗：全高顯示，6 週都能完整看到，格子夠高 ===== */
+#mCal .panel{height:96vh;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;padding:16px 22px}
+#mCal .panel-head{flex:0 0 auto;margin-bottom:8px}
+#mCal .sep{margin:10px 0;flex:0 0 auto}
+#mCal .row{flex:0 0 auto}
+#mCal .big-cal{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:30px repeat(6,minmax(0,1fr));grid-auto-rows:auto;gap:5px}
+#mCal .big-cal .cell{min-height:0;height:100%;overflow:hidden;padding:5px 6px;gap:3px;border-radius:12px}
+#mCal #evList{flex:0 1 auto;min-height:40px;max-height:12vh;overflow:auto}
+#mCal .big-cal .lb{font-size:13px}
+
+/* ===== 最終版：月曆略縮小，事件清單完整顯示；計時器按鈕同列 ===== */
+#mCal .panel{height:auto;max-height:98vh;display:block;overflow:auto;padding:16px 22px}
+#mCal .big-cal{display:grid;grid-template-rows:28px repeat(6,96px);grid-auto-rows:auto;gap:5px;flex:none}
+#mCal .big-cal .cell{height:auto;min-height:96px;overflow:hidden;padding:4px 5px;gap:3px}
+#mCal #evList{max-height:none;overflow:visible;flex:none}
+#ct .ct-ctrl{flex-wrap:nowrap;white-space:nowrap}
+
+/* ===== 月曆視窗：脫離縮放畫布，依實際螢幕高度顯示 ===== */
+#mCal .panel{width:min(900px,96vw);height:auto;max-height:96vh;overflow:auto;padding:18px 24px}
+#mCal .big-cal{display:grid;grid-template-rows:30px repeat(6,clamp(66px,9vh,100px));gap:5px;flex:none}
+#mCal .big-cal .cell{height:100%;min-height:0;overflow:hidden;padding:4px 5px;gap:3px}
+#mCal #evList{max-height:none;overflow:visible;flex:none}
+
+/* ===== 第四次調整：月曆字級同學生加分（22px）；格子加高放三標籤；事件清單縮小 ===== */
+#mCal .big-cal{display:grid;grid-template-rows:30px;grid-auto-rows:minmax(132px,auto);gap:5px;flex:none}
+#mCal .big-cal .cell{height:auto;min-height:132px;overflow:hidden;padding:6px 7px;gap:4px;border-radius:12px}
+#mCal .big-cal .cell .dn,#mCal .big-cal .cell.today .dn{font-size:22px;line-height:1.2;font-weight:700}
+#mCal .big-cal .lb,#mCal .big-cal .lb.cd,#mCal .big-cal .lb.imp{display:block;font-size:22px;line-height:1.25;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+#mCal .wk{font-size:22px;line-height:30px}
+#mCal #evList .item{padding:6px 10px;margin-bottom:5px;gap:8px}
+#mCal #evList .item .t{font-size:16px}
+#mCal #evList .item .s{font-size:13px}
+#mCal #evList .item .badge{font-size:14px}
+#mCal #evList .inp,#mCal #evList .btn{font-size:14px;padding:4px 8px}
+#mCal #evList .sep{margin:6px 0}
+
+/* ===== 第五次調整：日期數字 16px；月曆事件標籤 10px ===== */
+#mCal .big-cal .cell .dn,#mCal .big-cal .cell.today .dn{font-size:16px;line-height:1.2;font-weight:700}
+#mCal .big-cal .lb,#mCal .big-cal .lb.cd,#mCal .big-cal .lb.imp{font-size:10px;line-height:1.3;padding:1px 4px;border-radius:4px}
+
+/* ===== 第六次調整：月曆週一起始；字級16px；格高縮至剛好放三標籤 ===== */
+#mCal .panel-head h2#bigTitle{font-size:16px;letter-spacing:1px}
+#mCal .panel-head .btn,#mCal .panel-head .btn.sm,#mCal .panel-head .btn.ghost{font-size:16px;padding:5px 12px;border-radius:8px}
+#mCal .wk{font-size:16px;line-height:24px}
+#mCal .big-cal{grid-template-rows:26px;grid-auto-rows:76px;gap:4px}
+#mCal .big-cal .cell{height:76px;min-height:0;padding:3px 4px;gap:2px;overflow:hidden}
+#mCal .big-cal .cell .dn,#mCal .big-cal .cell.today .dn{font-size:16px;line-height:1.1}
+#mCal .big-cal .lb,#mCal .big-cal .lb.cd,#mCal .big-cal .lb.imp{font-size:10px;line-height:1.2;padding:1px 4px;margin:0;border-radius:3px}
+
+/* ===== 第七次調整：月份標題22px；週末加深；國定假日整格藍色（可自行切換） ===== */
+#mCal .panel-head h2#bigTitle{font-size:22px;letter-spacing:2px}
+#bigGrid .cell.wkend,#pop .cell.wkend{background:rgba(176,218,224,.78)}
+#bigGrid .cell.hol,#pop .cell.hol{background:#8fcdf2;border-color:#2f8fd0}
+#bigGrid .cell.hol .dn{color:#063d63;font-weight:800}
+#bigGrid .cell.hol.sel{background:#5fb6ea;box-shadow:inset 0 0 0 2px #0b5f96}
+
+/* ===== 放假設定與標籤列同一行；放假淡青色 ===== */
+#evAdd,#holBtn{white-space:nowrap}
+
+/* ===== 最終覆寫：放假為淡青色 ===== */
+#bigGrid .cell.hol,#pop .cell.hol{background:#b8e8ec !important;border-color:#2bb3b0 !important}
+#bigGrid .cell.hol .dn{color:#0b5a5e !important;font-weight:800}
+#bigGrid .cell.hol.sel{background:#8fd9dd !important;box-shadow:inset 0 0 0 2px #0f8f96 !important}
+
+/* ===== 放假底色與週末相同 ===== */
+#bigGrid .cell.hol,#pop .cell.hol{background:rgba(176,218,224,.78) !important;border-color:var(--line) !important}
+#bigGrid .cell.hol .dn{color:var(--ink2) !important;font-weight:600}
+#bigGrid .cell.hol.sel{background:#d7f1f2 !important;box-shadow:inset 0 0 0 2px var(--teal2) !important}
 </style>
 </head>
 <body>
@@ -271,11 +386,12 @@ html{font-size:16px}
     <div class="sep"></div>
     <div class="row">
       <input class="inp" type="date" id="evDate">
+ <span id="holInfo" style="font-size:16px;color:var(--ink2);white-space:nowrap"></span>
       <input class="inp grow" id="evTitle" maxlength="60">
       <select class="evsel" id="evColor">
         <option value="blue">藍</option><option value="red">紅</option><option value="gold">黃</option><option value="green">綠</option><option value="purple">紫</option><option value="teal">青</option><option value="gray">灰</option>
       </select>
-      <button class="btn" id="evAdd">加入</button>
+      <button class="btn" id="evAdd" style="font-size:16px;padding:8px 14px">加入</button> <button class="btn ghost" id="holBtn" style="font-size:16px;padding:8px 14px">設為放假</button>
     </div>
     <div class="sep"></div>
     <div id="evList"></div>
@@ -399,7 +515,7 @@ function load(){
 }
 function normalizeState(d){
   d.grades = d.grades || []; d.contacts = d.contacts || {};
-  d.classes = d.classes || []; d.countdowns = d.countdowns || []; d.events = d.events || [];
+  d.classes = d.classes || []; d.countdowns = d.countdowns || []; d.events = d.events || [];d.holidays = d.holidays || [];
   d.classes.forEach(c => { c.log = c.log || []; c.students = c.students || []; });
   return d;
 }
@@ -511,16 +627,16 @@ function tickClock(){
 
 /* ---------- 月曆 ---------- */
 function calHTML(y, m, mode){
-  const first = new Date(y, m, 1).getDay();
+  const first = (new Date(y,m,1).getDay()+6)%7;
   const days = new Date(y, m+1, 0).getDate();
   const t = todayYmd();
-  let h = WEEK.map(w => `<div class="wk">${w}</div>`).join('');
+  let h = ['一','二','三','四','五','六','日'].map(w => `<div class="wk">${w}</div>`).join('');
   for (let i = 0; i < first; i++) h += '<div class="cell blank"></div>';
   for (let d = 1; d <= days; d++) {
     const key = `${y}-${pad(m+1)}-${pad(d)}`;
     const evs = S.events.filter(e => e.date === key);
     const cds = S.countdowns.filter(c => c.date === key);
-    const cls = 'cell' + (key === t ? ' today' : '') + (key === selDate ? ' sel' : '');
+const dow = new Date(y,m,d).getDay();const isHol = (S.holidays||[]).includes(key);const cls = 'cell' + (dow===0||dow===6?' wkend':'') + (isHol?' hol':'') + (key === t?' today':'') + (key === selDate?' sel':'');
     let inner = '';
     if (mode === 'big') {
       inner = cds.map(c => `<div class="lb cd">倒數・${esc(c.name)}</div>`).join('') +
@@ -919,5 +1035,28 @@ renderCt();
 initSync();
 </script>
 </div>
+<script>document.body.appendChild(document.getElementById("mCal"));</script>
+
+<script>
+(function(){
+  const btn = document.getElementById('holBtn'), info = document.getElementById('holInfo');
+  function updateHol(){
+    if (!btn) return;
+    const on = (S.holidays||[]).includes(selDate);
+    info.textContent = (on ? '🟦放假：' : '選取：') + cnDate(selDate);
+    btn.textContent = on ? '取消放假' : '設為放假';
+    btn.className = on ? 'btn danger' : 'btn';
+    btn.style.fontSize = '16px';
+  }
+  const origRBC = renderBigCal;
+  renderBigCal = function(){ origRBC(); updateHol(); };
+  btn.addEventListener('click', () => {
+    S.holidays = S.holidays || [];
+    const i = S.holidays.indexOf(selDate);
+    if (i >= 0) S.holidays.splice(i,1); else S.holidays.push(selDate);
+    save(); renderAll(); updateHol();
+  });
+})();
+</script>
 </body>
 </html>
